@@ -1,6 +1,6 @@
 rem ==== Настройки сервера ====
 rem Скопируйте этот файл в config.bat (start_server.bat сделает это сам) и поправьте под себя.
-rem config.bat не загружается на GitHub (.gitignore), поэтому логин, вебхук и пароль RCon пишите только в него.
+rem config.bat не загружается на GitHub (.gitignore), поэтому логин и вебхук пишите только в него.
 
 rem ---- SteamCMD и сервер ----
 set "STEAMCMD=C:\steamcmd\steamcmd.exe"
@@ -17,23 +17,13 @@ set "PORT=2302"
 rem 1 = перезапускать сервер, если он упал или выключился по рестарту
 set "AUTO_RESTART=1"
 
-rem ---- Проверка обновлений и рестарты (watch_updates.ps1) ----
-rem как часто проверять моды на обновления, минут
-set "CHECK_MINUTES=15"
-rem через сколько минут после найденного обновления делать рестарт
-set "UPDATE_RESTART_DELAY=60"
-rem плановый рестарт каждые N часов работы сервера (0 = плановых рестартов нет)
-set "RESTART_HOURS=12"
-rem 1 = плановые рестарты делает этот скрипт (с предупреждениями игрокам)
-rem 0 = плановые рестарты делает что-то другое (messages.xml, хостинг), скрипт их только учитывает
-set "SCRIPT_RESTARTS=1"
-
-rem ---- RCon BattlEye: предупреждения игрокам в чат и мягкое выключение сервера ----
-rem Те же значения, что RConPort и RConPassword в battleye\BEServer_x64.cfg. Пусто = без RCon.
-set "RCON_PORT="
-set "RCON_PASSWORD="
+rem ---- Проверка обновлений и рестарты ----
+rem Этим занимается серверный мод Server Update (папка ServerUpdate, ставится через -servermod).
+rem Его настройки: <сервер>\<PROFILES>\ServerUpdate\settings.json (создаётся при первом запуске).
+rem Список модов для проверки он берёт из mods.txt: start_server.bat копирует его туда сам.
 
 rem ---- Discord ----
-rem URL вебхука канала (пусто = без уведомлений)
+rem URL вебхука канала (пусто = без уведомлений): сообщение «моды обновлены» после установки.
+rem Сообщение «вышло обновление, рестарт в ...» шлёт мод, его вебхук — в settings.json мода.
 set "DISCORD_WEBHOOK="
 set "SERVER_NAME=DayZ сервер"
