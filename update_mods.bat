@@ -27,8 +27,9 @@ if not exist "%STEAMCMD%" (
 
 rem одна команда SteamCMD на все моды: так быстрее и логин один раз
 set "CMD=+force_install_dir "%STEAMDIR%" +login %STEAM_USER%"
+rem строки "local  @Папка" — свои моды, собранные на этом ПК: их не качаем и не трогаем
 for /f "usebackq eol=# tokens=1,2" %%A in ("%LIST%") do (
-  set "CMD=!CMD! +workshop_download_item 221100 %%A validate"
+  if /i not "%%A"=="local" set "CMD=!CMD! +workshop_download_item 221100 %%A validate"
 )
 if "%UPDATE_SERVER%"=="1" set "CMD=!CMD! +force_install_dir "%SERVER%" +app_update 223350 validate"
 set "CMD=!CMD! +quit"
@@ -38,7 +39,12 @@ echo === Скачиваю моды из мастерской ===
 
 echo === Копирую моды на сервер ===
 for /f "usebackq eol=# tokens=1,2" %%A in ("%LIST%") do (
-  if exist "%CONTENT%\%%A" (
+  if /i "%%A"=="local" (
+    echo   %%B  — свой мод ^(local^), не трогаю
+    for %%K in (keys Keys key Key) do (
+      if exist "%SERVER%\%%B\%%K" robocopy "%SERVER%\%%B\%%K" "%SERVER%\keys" *.bikey /R:2 /W:2 /NFL /NDL /NJH /NJS /NP >nul
+    )
+  ) else if exist "%CONTENT%\%%A" (
     if exist "%SERVER%\%%B\" (set "STATE=updated") else (set "STATE=new")
     robocopy "%CONTENT%\%%A" "%SERVER%\%%B" /MIR /R:2 /W:2 /NFL /NDL /NJH /NJS /NP >nul
     rem код robocopy: 0 = без изменений, 1-7 = файлы изменились, 8+ = ошибка

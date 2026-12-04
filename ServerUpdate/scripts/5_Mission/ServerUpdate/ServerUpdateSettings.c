@@ -96,6 +96,11 @@ class ServerUpdateSettings
 					int space = line.IndexOf(" ");
 					if (space > 0)
 						line = line.Substring(0, space);
+					// "local  @Folder": a mod built on this PC, not from the Workshop
+					string first = line;
+					first.ToLower();
+					if (first == "local")
+						continue;
 
 					ServerUpdateUtil.AddIds(line, ids);
 				}

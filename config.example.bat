@@ -10,6 +10,9 @@ set "SERVER=C:\Program Files (x86)\Steam\steamapps\common\DayZServer"
 rem 1 = при каждом рестарте обновлять и сам сервер DayZ
 set "UPDATE_SERVER=0"
 
+rem папка игры DayZ (для play_local.bat: зайти на свой сервер с модами из папки сервера)
+set "DAYZ=C:\Program Files (x86)\Steam\steamapps\common\DayZ"
+
 rem ---- Запуск ----
 set "PROFILES=profiles"
 set "CONFIG=serverDZ.cfg"
